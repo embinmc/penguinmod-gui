@@ -990,20 +990,6 @@ const operators = function (isInitialSetup, isStage, targetId, colour) {
                 </shadow>
             </value>
         </block>
-        <block type="operator_expandableMath">
-            <field name="EXPANDABLE">2</field>
-            <value name="NUM1">
-                <shadow type="math_number">
-                    <field name="NUM">1</field>
-                </shadow>
-            </value>
-            <field name="OP2">+</field>
-            <value name="NUM2">
-                <shadow type="math_number">
-                    <field name="NUM">2</field>
-                </shadow>
-            </value>
-        </block>
         ${blockSeparator}
         <block type="operator_random">
             <value name="FROM">
@@ -1125,16 +1111,6 @@ const operators = function (isInitialSetup, isStage, targetId, colour) {
                 </shadow>
             </value>
         </block>
-        <block type="operator_expandableCompare">
-            <field name="EXPANDABLE">2</field>
-            <value name="INPUT1">
-                <shadow type="text" />
-            </value>
-            <field name="OP2">e</field>
-            <value name="INPUT2">
-                <shadow type="text" />
-            </value>
-        </block>
         ${blockSeparator}
         <block type="operator_trueBoolean"/>
         <block type="operator_falseBoolean"/>
@@ -1143,11 +1119,10 @@ const operators = function (isInitialSetup, isStage, targetId, colour) {
         <block type="operator_or"/>
         <block type="operator_expandableBool">
             <field name="EXPANDABLE">2</field>
-            <value name="BOOL1">
+            <value name="EXPANDABLE.1.OPERAND">
                 <shadow type="checkbox" />
             </value>
-            <field name="OP2">x</field>
-            <value name="BOOL2">
+            <value name="EXPANDABLE.2.OPERAND">
                 <shadow type="checkbox" />
             </value>
         </block>
@@ -1645,6 +1620,7 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
 
     const mergeOperators = SettingsStore.store.mergeOperators;
     const pinsEnabled = SettingsStore.store.blockPinning;
+    const hideLists = SettingsStore.store.hideLists;
     const everything = [
         xmlOpen,
         pinsEnabled ? pinsXML : '', pinsEnabled ? gap : '',
@@ -1657,7 +1633,7 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
         operatorsXML, gap,
         mergeOperators ? '' : stringsXML, mergeOperators ? '' : gap,
         variablesXML, gap,
-        listsXML, gap,
+        hideLists ? '' : listsXML, hideLists ? '' : gap,
         myBlocksXML
     ];
 

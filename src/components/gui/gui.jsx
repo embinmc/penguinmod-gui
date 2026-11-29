@@ -6,6 +6,7 @@ import {defineMessages, FormattedMessage, injectIntl, intlShape} from 'react-int
 import {connect} from 'react-redux';
 import MediaQuery from 'react-responsive';
 import {Tab, Tabs, TabList, TabPanel} from 'react-tabs';
+import {createPortal} from 'react-dom';
 import tabStyles from 'react-tabs/style/react-tabs.css';
 import VM from 'scratch-vm';
 
@@ -39,8 +40,9 @@ import TWFontsModal from '../../containers/tw-fonts-modal.jsx';
 import TWUnknownPlatformModal from '../../containers/tw-unknown-platform-modal.jsx';
 import TWInvalidProjectModal from '../../containers/tw-invalid-project-modal.jsx';
 import SplashModal from '../../containers/splash-modal.jsx';
+import StageHeader from '../../containers/stage-header.jsx';
 
-import {STAGE_SIZE_MODES, FIXED_WIDTH, UNCONSTRAINED_NON_STAGE_WIDTH} from '../../lib/layout-constants';
+import {STAGE_SIZE_MODES, STAGE_DISPLAY_SIZES, FIXED_WIDTH, UNCONSTRAINED_NON_STAGE_WIDTH} from '../../lib/layout-constants';
 import {resolveStageSize} from '../../lib/screen-utils';
 import {Theme} from '../../lib/themes';
 import tintFilter from '../../lib/tint-filter';
@@ -52,8 +54,6 @@ import addExtensionIcon from './icon--extensions.svg';
 import codeIcon from './icon--code.svg';
 import costumesIcon from './icon--costumes.svg';
 import soundsIcon from './icon--sounds.svg';
-
-import SettingsStore from '../../editor-settings/settings-store-singleton';
 
 const messages = defineMessages({
     addExtension: {
@@ -153,6 +153,7 @@ const GUIComponent = props => {
         showSaveFilePicker,
         soundsTabVisible,
         stageSizeMode,
+        stageSizeOverride,
         targetIsStage,
         telemetryModalVisible,
         theme,
@@ -165,6 +166,9 @@ const GUIComponent = props => {
         unknownPlatformModalVisible,
         invalidProjectModalVisible,
         splashModalVisible,
+        isPoppedOut,
+        isPopoutOpen,
+        popoutWrapperElement,
         vm,
         ...componentProps
     } = omit(props, 'dispatch');
@@ -218,6 +222,14 @@ const GUIComponent = props => {
                 {splashModalVisible && !loading && <SplashModal onStartSelectingFileUpload={onStartSelectingFileUpload} />}
             </React.Fragment>
         );
+        const stageBox = (<StageWrapper
+            isFullScreen={isFullScreen}
+            isRendererSupported={isRendererSupported()}
+            isRtl={isRtl}
+            stageSize={stageSize}
+            stageSizeOverride={stageSizeOverride}
+            vm={vm}
+        />);
 
         return isPlayerOnly ? (
             <React.Fragment>
@@ -350,7 +362,7 @@ const GUIComponent = props => {
                     onToggleLoginOpen={onToggleLoginOpen}
                 />
                 <Box className={styles.bodyWrapper}>
-                    <Box className={classNames(styles.flexWrapper, {[styles.stageLeft]: SettingsStore.store.stageLeft})}>
+                    <Box className={classNames(styles.flexWrapper, {[styles.stageLeft]: props.settingsStore.stageLeft})}>
                         <Box className={styles.editorWrapper}>
                             <Tabs
                                 forceRenderTabPanel
@@ -448,12 +460,13 @@ const GUIComponent = props => {
                                                 media: `${basePath}static/${theme.getBlocksMediaFolder()}/`
                                             }}
                                             stageSize={stageSize}
+                                            isPoppedOut={isPopoutOpen}
                                             onOpenCustomExtensionModal={onOpenCustomExtensionModal}
                                             theme={theme}
                                             vm={vm}
                                         />
                                     </Box>
-                                    <Box className={classNames(styles.extensionButtonContainer, {[styles.hover]: SettingsStore.store.twoColumnCategories})}>
+                                    <Box className={classNames(styles.extensionButtonContainer, {[styles.hover]: props.settingsStore.twoColumnCategories})}>
                                         <button
                                             className={styles.extensionButton}
                                             title={intl.formatMessage(messages.addExtension)}
@@ -505,13 +518,17 @@ const GUIComponent = props => {
                         </Box>
 
                         <Box className={classNames(styles.stageAndTargetWrapper, styles[stageSize])}>
-                            <StageWrapper
-                                isFullScreen={isFullScreen}
-                                isRendererSupported={isRendererSupported()}
-                                isRtl={isRtl}
-                                stageSize={stageSize}
-                                vm={vm}
-                            />
+                            {isPopoutOpen 
+                                ? (<>
+                                        <Box className={styles.stageHeaderBox}>
+                                            <StageHeader
+                                                stageSize={STAGE_DISPLAY_SIZES.hidden}
+                                                vm={vm}
+                                            />
+                                        </Box>
+                                        {createPortal(stageBox, popoutWrapperElement)}
+                                    </>) 
+                                : stageBox}
                             <Box className={styles.targetWrapper}>
                                 <TargetPane
                                     stageSize={stageSize}
@@ -614,7 +631,8 @@ GUIComponent.propTypes = {
     unknownPlatformModalVisible: PropTypes.bool,
     invalidProjectModalVisible: PropTypes.bool,
     splashModalVisible: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM).isRequired
+    vm: PropTypes.instanceOf(VM).isRequired,
+    settingsStore: PropTypes.object
 };
 GUIComponent.defaultProps = {
     backpackHost: null,
@@ -646,7 +664,8 @@ const mapStateToProps = state => ({
     // This is the button's mode, as opposed to the actual current state
     blocksId: state.scratchGui.timeTravel.year.toString(),
     stageSizeMode: state.scratchGui.stageSize.stageSize,
-    theme: state.scratchGui.theme.theme
+    theme: state.scratchGui.theme.theme,
+    settingsStore: state.scratchGui.settingsStore
 });
 
 export default injectIntl(connect(
