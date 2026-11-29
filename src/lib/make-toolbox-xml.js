@@ -622,22 +622,10 @@ const control = function (isInitialSetup, isStage, targetId, colour) {
             </value>
         </block>
         ${blockSeparator}
-        <block type="control_expandableIf">
-            <field name="EXPANDABLE">1</field>
-            <value name="BOOL1">
-                <shadow type="checkbox" />
-            </value>
-        </block>
-        <block type="control_expandableIf">
-            <field name="EXPANDABLE">2</field>
-            <value name="BOOL1">
-                <shadow type="checkbox" />
-            </value>
-        </block>
+        <block type="control_if" />
+        <block type="control_if_else" />
+        <block type="control_expandableIf" />
         <block type="control_if_return_else_return" inline="false">
-            <value name="boolean">
-                <shadow type="checkbox" />
-            </value>
             <value name="TEXT1">
                 <shadow type="text">
                     <field name="TEXT">${apple}</field>
@@ -954,49 +942,52 @@ const operators = function (isInitialSetup, isStage, targetId, colour) {
         id="operators"
         colour="${colour}"
         secondaryColour="#00000044">
-        <block type="operator_add_expandable">
-            <field name="EXPANDABLE">2</field>
-            <value name="EXPANDABLE.1.NUM">
-                <shadow type="math_number" />
+        <block type="operator_add">
+            <value name="NUM1">
+                <shadow type="math_number">
+                    <field name="NUM"/>
+                </shadow>
             </value>
-            <value name="EXPANDABLE.2.NUM">
-                <shadow type="math_number" />
-            </value>
-        </block>
-        <block type="operator_subtract_expandable">
-            <field name="EXPANDABLE">2</field>
-            <value name="EXPANDABLE.1.NUM">
-                <shadow type="math_number" />
-            </value>
-            <value name="EXPANDABLE.2.NUM">
-                <shadow type="math_number" />
+            <value name="NUM2">
+                <shadow type="math_number">
+                    <field name="NUM"/>
+                </shadow>
             </value>
         </block>
-        <block type="operator_multiply_expandable">
-            <field name="EXPANDABLE">2</field>
-            <value name="EXPANDABLE.1.NUM">
-                <shadow type="math_number" />
+        <block type="operator_subtract">
+            <value name="NUM1">
+                <shadow type="math_number">
+                    <field name="NUM"/>
+                </shadow>
             </value>
-            <value name="EXPANDABLE.2.NUM">
-                <shadow type="math_number" />
-            </value>
-        </block>
-        <block type="operator_divide_expandable">
-            <field name="EXPANDABLE">2</field>
-            <value name="EXPANDABLE.1.NUM">
-                <shadow type="math_number" />
-            </value>
-            <value name="EXPANDABLE.2.NUM">
-                <shadow type="math_number" />
+            <value name="NUM2">
+                <shadow type="math_number">
+                    <field name="NUM"/>
+                </shadow>
             </value>
         </block>
-        <block type="operator_power_expandable">
-            <field name="EXPANDABLE">2</field>
-            <value name="EXPANDABLE.1.NUM">
-                <shadow type="math_number" />
+        <block type="operator_multiply">
+            <value name="NUM1">
+                <shadow type="math_number">
+                    <field name="NUM"/>
+                </shadow>
             </value>
-            <value name="EXPANDABLE.2.NUM">
-                <shadow type="math_number" />
+            <value name="NUM2">
+                <shadow type="math_number">
+                    <field name="NUM"/>
+                </shadow>
+            </value>
+        </block>
+        <block type="operator_divide">
+            <value name="NUM1">
+                <shadow type="math_number">
+                    <field name="NUM"/>
+                </shadow>
+            </value>
+            <value name="NUM2">
+                <shadow type="math_number">
+                    <field name="NUM"/>
+                </shadow>
             </value>
         </block>
         ${blockSeparator}
@@ -1121,32 +1112,12 @@ const operators = function (isInitialSetup, isStage, targetId, colour) {
             </value>
         </block>
         ${blockSeparator}
-        <block type="operator_checkboxBoolean">
-            <field name="CHECKBOX">TRUE</field>
-        </block>
-        <block type="operator_checkboxBoolean">
-            <field name="CHECKBOX">FALSE</field>
-        </block>
+        <block type="operator_trueBoolean"/>
+        <block type="operator_falseBoolean"/>
         ${blockSeparator}
-        <block type="operator_and_expandable">
-            <field name="EXPANDABLE">2</field>
-            <value name="EXPANDABLE.1.OPERAND">
-                <shadow type="checkbox" />
-            </value>
-            <value name="EXPANDABLE.2.OPERAND">
-                <shadow type="checkbox" />
-            </value>
-        </block>
-        <block type="operator_or_expandable">
-            <field name="EXPANDABLE">2</field>
-            <value name="EXPANDABLE.1.OPERAND">
-                <shadow type="checkbox" />
-            </value>
-            <value name="EXPANDABLE.2.OPERAND">
-                <shadow type="checkbox" />
-            </value>
-        </block>
-        <block type="operator_xor_expandable">
+        <block type="operator_and"/>
+        <block type="operator_or"/>
+        <block type="operator_expandableBool">
             <field name="EXPANDABLE">2</field>
             <value name="EXPANDABLE.1.OPERAND">
                 <shadow type="checkbox" />
@@ -1290,6 +1261,35 @@ const _strings = function() {
             <value name="INPUT2">
                 <shadow type="text">
                     <field name="TEXT">${banana}</field>
+                </shadow>
+            </value>
+        </block>
+        <block type="operator_join">
+            <value name="STRING1">
+                <shadow type="text">
+                    <field name="TEXT">${apple}</field>
+                </shadow>
+            </value>
+            <value name="STRING2">
+                <shadow type="text">
+                    <field name="TEXT">${banana}</field>
+                </shadow>
+            </value>
+        </block>
+        <block type="operator_join3">
+            <value name="STRING1">
+                <shadow type="text">
+                    <field name="TEXT">${apple}</field>
+                </shadow>
+            </value>
+            <value name="STRING2">
+                <shadow type="text">
+                    <field name="TEXT">${banana}</field>
+                </shadow>
+            </value>
+            <value name="STRING3">
+                <shadow type="text">
+                    <field name="TEXT">${pear}</field>
                 </shadow>
             </value>
         </block>
