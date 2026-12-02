@@ -1117,20 +1117,7 @@ const operators = function (isInitialSetup, isStage, targetId, colour) {
         ${blockSeparator}
         <block type="operator_and"/>
         <block type="operator_or"/>
-        <block type="operator_expandableBool">
-            <field name="EXPANDABLE">2</field>
-            <value name="EXPANDABLE.1.OPERAND">
-                <shadow type="checkbox" />
-            </value>
-            <value name="EXPANDABLE.2.OPERAND">
-                <shadow type="checkbox" />
-            </value>
-        </block>
-        <block type="operator_not">
-            <value name="OPERAND">
-                <shadow type="checkbox" />
-            </value>
-        </block>
+        <block type="operator_not"/>
         ${blockSeparator}
         <block type="operator_mod">
             <value name="NUM1">
