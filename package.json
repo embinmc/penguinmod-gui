@@ -103,7 +103,7 @@
     "scratch-render": "github:PenguinMod-Port/scratch-render#develop",
     "scratch-render-fonts": "github:PenguinMod-Port/scratch-render-fonts#master",
     "scratch-storage": "github:PenguinMod-Port/scratch-storage#develop",
-    "scratch-vm": "github:PenguinMod-Port/scratch-vm#develop",
+    "scratch-vm": "github:embinmc/penguinmod-vm#develop",
     "style-loader": "^0.23.1",
     "text-encoding": "0.7.0",
     "to-style": "1.3.3",
