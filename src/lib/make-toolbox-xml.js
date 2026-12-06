@@ -388,11 +388,7 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
         ${isStage ? '' : `
             <block type="looks_show"/>
             <block type="looks_hide"/>
-            <block type="looks_setSpriteVisible">
-                <value name="VISIBILITY">
-                    <shadow type="checkbox" />
-                </value>
-            </block>
+            <block type="looks_setSpriteVisible"/>
             <block id="${targetId}_getSpriteVisible" type="looks_getSpriteVisible" />
             ${blockSeparator}
             <block type="looks_changeVisibilityOfSpriteShow">
@@ -546,11 +542,7 @@ const events = function (isInitialSetup, isStage, targetId, colour) {
         <block type="event_whenstopclicked"/>
         ${blockSeparator}
         <block type="event_always"/>
-        <block type="event_whenanything">
-            <value name="ANYTHING">
-                <shadow type="checkbox" />
-            </value>
-        </block>
+        <block type="event_whenanything"/>
         ${blockSeparator}
         <block type="event_whenkeypressed"/>
         <block type="event_whenkeyhit"/>
@@ -612,15 +604,8 @@ const control = function (isInitialSetup, isStage, targetId, colour) {
                     <field name="NUM">1</field>
                 </shadow>
             </value>
-            <value name="CONDITION">
-                <shadow type="checkbox" />
-            </value>
         </block>
-        <block type="control_wait_until">
-            <value name="CONDITION">
-                <shadow type="checkbox" />
-            </value>
-        </block>
+        <block type="control_wait_until"/>
         ${blockSeparator}
         <block type="control_if" />
         <block type="control_if_else" />
@@ -646,16 +631,8 @@ const control = function (isInitialSetup, isStage, targetId, colour) {
             </value>
         </block>
         <block type="control_forever" />
-        <block type="control_while">
-            <value name="CONDITION">
-                <shadow type="checkbox" />
-            </value>
-        </block>
-        <block type="control_do_while">
-            <value name="CONDITION">
-                <shadow type="checkbox" />
-            </value>
-        </block>
+        <block type="control_while"/>
+        <block type="control_do_while"/>
         <block type="control_from_to">
             <value name="FROM">
                 <shadow type="math_integer">
