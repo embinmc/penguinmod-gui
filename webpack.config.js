@@ -57,6 +57,9 @@ const base = {
                 { from: /^\/addons\/?$/, to: "/addons.html" },
             ],
         },
+        client: {
+            overlay: false
+        }
     },
     output: {
         library: "GUI",
@@ -163,6 +166,9 @@ const base = {
             Buffer: ['buffer', 'Buffer'],
         }),
     ],
+    snapshot: {
+        managedPaths: [],
+    }
 };
 
 if (!process.env.CI) {
